@@ -26,6 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from scipy.stats import binomtest
+
 from labels import INFO_TYPE_LABELS
 from score_runs import load_golden, load_run, score_run, seed_from_path, valid_final
 
@@ -72,6 +74,30 @@ def correct(run):
     valid = valid_final(run)
     return valid & (run["pred_relevance"] == run["gold_relevance"]) & (
         run["pred_information_type"] == run["gold_information_type"])
+
+
+def paired_statistics(base_runs, treat_runs):
+    """We resample paired cases after averaging exact match across seeds."""
+    baseline = pd.concat([correct(run) for run in base_runs.values()], axis=1).mean(axis=1)
+    treatment = pd.concat([correct(run) for run in treat_runs.values()], axis=1).mean(axis=1)
+    difference = (treatment - baseline).to_numpy()
+    rng = np.random.default_rng(0)
+    bootstrap = [rng.choice(difference, size=len(difference)).mean() for _ in range(10_000)]
+    low, high = np.percentile(bootstrap, [2.5, 97.5])
+    baseline_success = baseline > 0.5
+    treatment_success = treatment > 0.5
+    baseline_only = int((baseline_success & ~treatment_success).sum())
+    treatment_only = int((treatment_success & ~baseline_success).sum())
+    discordant = baseline_only + treatment_only
+    p_value = binomtest(treatment_only, discordant, p=0.5).pvalue if discordant else 1.0
+    odds_ratio = treatment_only / baseline_only if baseline_only else (np.inf if treatment_only else np.nan)
+    return {
+        "cases": len(difference), "seeds": len(base_runs),
+        "difference_pp": 100 * difference.mean(),
+        "ci95_low_pp": 100 * low, "ci95_high_pp": 100 * high,
+        "majority_baseline_only": baseline_only, "majority_treatment_only": treatment_only,
+        "mcnemar_exact_two_sided_p": p_value, "matched_odds_ratio_treatment_vs_baseline": odds_ratio,
+    }
 
 
 def error_breakdown(runs):
@@ -169,6 +195,9 @@ def main():
     table.drop(columns="kind").to_csv(out / "comparison.csv", index=False, float_format="%.6f")
     per_class.to_csv(out / "per_class_f1.csv", index=False, float_format="%.4f")
     paired.to_csv(out / "paired_outcomes.csv", index=False)
+    stats = pd.DataFrame([paired_statistics(base_runs, treat_runs)])
+    stats.to_csv(out / "paired_statistics.csv", index=False, float_format="%.8f")
+    print(stats.to_string(index=False))
     errors.to_csv(out / "error_breakdown.csv", index_label="count")
 
     lines = [f"Same {len(golden)} cases and seeds {', '.join(map(str, seeds))} for both conditions. "
