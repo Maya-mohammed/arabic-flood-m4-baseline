@@ -4,6 +4,24 @@ This folder holds the three-agent treatment runs and the comparison with the sin
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M6_treatment_colab.ipynb)
 
+## Paired statistical analysis
+
+We compared the two systems on the same 140 tweets. For each tweet, we averaged joint exact match across the three seeds. The treatment scored 2.38 percentage points below the baseline. We resampled the 140 paired tweet scores 10,000 times to obtain a 95% bootstrap confidence interval for the difference (treatment minus baseline): −7.86 to +3.10 percentage points.
+
+For McNemar’s test, we counted a system as correct on a tweet if both labels matched gold in at least two of the three seeds. Only the baseline met this threshold on 14 tweets, and only the treatment met it on 6. The exact two-sided p-value was 0.1153, and the matched odds ratio for treatment versus baseline was 0.43 (6/14). We did not find evidence that the treatment improved joint exact match.
+
+We reproduced the analysis from the saved predictions by running this command from the repository root:
+
+```bash
+python compare_runs.py \
+  --baseline m5/runs/baseline/seed_*.csv \
+  --treatment m6/runs/treatment/seed_*.csv \
+  --out m6/results/feedback_item_1 \
+  --price-input 0.30 --price-output 2.50
+```
+
+[View the statistical results](results/feedback_item_1/paired_statistics.csv)
+
 ## Files
 
 | File | Purpose |
