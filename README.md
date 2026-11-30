@@ -10,7 +10,7 @@ This repository contains our **single-agent baseline** for classifying Arabic fl
 
 **Milestone 6 (experimental condition and results):** the three-agent treatment, its runs on the golden set and on the team-written edge cases, and the comparison with the baseline are described in [`m6/README.md`](m6/README.md).
 
-**After the instructor's feedback:** further analyses of the saved runs (trajectory measures for both systems, a stage ablation, pass@k, error categories and latency without retry waits) are described in [`m7/README.md`](m7/README.md).
+**After the instructor's feedback:** further analyses of the saved runs (trajectory measures for both systems, a stage ablation, pass@k, error categories and latency without retry waits) and the retrieval experiment are described in [`m7/README.md`](m7/README.md).
 
 ## What the system does
 
@@ -55,6 +55,9 @@ Every prompt includes the closed label sets and a one-line definition of each la
 | `m6/` | M6: treatment runs, checks, results, edge-case runs and [`m6/README.md`](m6/README.md) |
 | `extra_analysis.py` | After feedback: extra analyses of the saved runs (no API calls) |
 | `m7/` | After feedback: results of `extra_analysis.py` and [`m7/README.md`](m7/README.md) |
+| `retrieval.py` | After feedback: finds similar labelled development tweets (no API calls) |
+| `baseline_retrieval.py`, `treatment_retrieval.py` | After feedback: the two systems with retrieved examples in their prompts |
+| `evaluate_retrieval.py`, `M7_retrieval_colab.ipynb` | After feedback: runner and Colab notebook for the retrieval experiment |
 | `tests/` | Offline unit tests (no API calls) |
 | `requirements.txt` | Python packages |
 | `.env.example`, `.gitignore` | Key template and files kept out of Git |

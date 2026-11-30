@@ -132,3 +132,32 @@ End-to-end latency includes waits after rate-limit errors, because the code retr
 | 2026 | 1.70 | 1.67 (6 removed) | 2.00 | 1.94 (13 removed) |
 
 Removing these cases lowers the treatment's mean for seed 123 from 5.61 s to 3.47 s and for seed 2026 from 4.45 s to 2.08 s (all values in `latency.csv`). The baseline's seed 42 latency stays near 39 s without retries, so the slow service that day was not caused by rate limits. The two systems still ran on different days, so we do not compare their latency directly.
+
+## 6. Retrieval experiment: plan (written before the runs)
+
+**Why.** The feedback (item 2) asks for a retrieval tool that returns similar labelled tweets from the development split, with the same tool for the generalist. It also asks (item 6) for a targeted fix for the largest error pattern. In the M6 failure analysis, most of the treatment's missed flood tweets mention the flood indirectly (school closures, postponed exams, a dam), and many Donations and volunteering errors are reports of official aid. Similar labelled tweets could show both systems how such tweets were labelled.
+
+**Design.** Only the retrieved examples are added. Everything else is the same as in M4 to M6.
+
+| Part | Choice |
+|---|---|
+| Example pool | The 805 development tweets only (`private_data/development.csv`). The golden set comes from the separate evaluation split |
+| Similarity | TF-IDF on character 2- to 5-grams within word boundaries, cosine similarity, computed locally (`retrieval.py`); ties broken by tweet ID |
+| Number of examples | k = 5 for every tweet |
+| Baseline | All three calls see the five examples with both labels |
+| Treatment | Same five examples. The Relevance Agent sees their relevance label, the Information-Type Agent their information type, the Judge both labels |
+| Placement | Between the label rules and the tweet, in every prompt, including a repair prompt |
+| Unchanged | Model, settings, seeds (42, 123, 2026), 140 golden-set tweets, three planned calls per tweet, prompts, retry and repair rules, validator, scoring code |
+| Runs | Each seed runs both systems on the same account on the same day |
+
+The new files are `retrieval.py`, `baseline_retrieval.py`, `treatment_retrieval.py`, `evaluate_retrieval.py` and `M7_retrieval_colab.ipynb`. `baseline.py`, `treatment.py` and `evaluate.py` are not changed. `tests/test_retrieval.py` checks that, without examples, both new systems send exactly the same prompts as the original systems, and that each agent sees only its own labels of the examples.
+
+**Choice of k.** We chose k on the development set only. For each development tweet we retrieved its nearest development tweets (leaving the tweet out) and counted how often at least one had the same label pair: 53% for k = 1, 71% for k = 3, 79% for k = 5 and 85% for k = 8. We took k = 5 as a balance between this and prompt length. We did not look at golden-set accuracy to choose any setting.
+
+**Overlap check.** No golden-set tweet shares an ID or exact text with a development tweet (`prepare_data.py` stops if they do). Some are close, probably retweets or reworded copies: the closest example has similarity of at least 0.95 for 3 golden-set tweets, 0.9 for 4 and 0.8 for 9. We keep them and will report these cases separately, so we can see whether any gain comes from near copies. `m7/retrieval/golden_set_examples.csv` lists the examples of every golden-set tweet (IDs, ranks, similarities and labels, no text).
+
+**What we expect.** Before running, we expect retrieval to raise joint exact match in both systems, and to reduce the treatment's missed flood tweets (21 in the original runs), because the Relevance Agent will see similar tweets labelled Related. These are expectations, not results.
+
+**What we will compare.** (1) Treatment with retrieval against baseline with retrieval, with the same paired analysis as item 1. (2) Each system with and without retrieval. The runs without retrieval are the original M5 and M6 runs, made on other days and accounts, so latency is not compared across them.
+
+**Limits of this design.** Retrieval runs for every tweet; the agents do not decide when to look things up. The prompts become longer, so token use and estimated cost rise; we will report the measured counts. The one-round specialist debate (also in item 2) is not part of this experiment.
