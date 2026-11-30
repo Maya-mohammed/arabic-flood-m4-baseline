@@ -1,8 +1,11 @@
 # M7: Analyses Added After the Instructor's Feedback
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M7_retrieval_colab.ipynb)
+
+
 This folder holds the work we did after submitting M5 and M6, in response to the instructor's comments of 19 November 2026. The M5 and M6 folders and their tags (`m5`, `m6`) are kept as submitted.
 
-Everything in this file was computed from the saved run files of the original comparison (140 golden-set tweets, seeds 42, 123 and 2026). No model calls were made, and no classifier, prompt, gold label or saved prediction was changed.
+Sections 1 to 5 were computed from the saved run files of the original comparison (140 golden-set tweets, seeds 42, 123 and 2026). No model calls were made, and no classifier, prompt, gold label or saved prediction was changed.
 
 The paired statistical test (feedback item 1) was added earlier and is described in [`m6/README.md`](../m6/README.md#paired-statistical-analysis), with its output in [`m6/results/feedback_item_1/`](../m6/results/feedback_item_1/).
 
