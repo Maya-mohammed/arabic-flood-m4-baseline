@@ -1,7 +1,8 @@
 # M7: Analyses Added After the Instructor's Feedback
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M7_retrieval_colab.ipynb)
+Retrieval experiment: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M7_retrieval_colab.ipynb)
 
+Second model: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M7_second_model_colab.ipynb)
 
 This folder holds the work we did after submitting M5 and M6, in response to the instructor's comments of 19 November 2026. The M5 and M6 folders and their tags (`m5`, `m6`) are kept as submitted.
 
@@ -164,3 +165,13 @@ The new files are `retrieval.py`, `baseline_retrieval.py`, `treatment_retrieval.
 **What we will compare.** (1) Treatment with retrieval against baseline with retrieval, with the same paired analysis as item 1. (2) Each system with and without retrieval. The runs without retrieval are the original M5 and M6 runs, made on other days and accounts, so latency is not compared across them.
 
 **Limits of this design.** Retrieval runs for every tweet; the agents do not decide when to look things up. The prompts become longer, so token use and estimated cost rise; we will report the measured counts. The one-round specialist debate (also in item 2) is not part of this experiment.
+
+## 7. Second model: plan (written before the runs)
+
+**Why.** The feedback (item 4) and the report template ask whether the result holds with another LLM. All M5 and M6 runs used `gemini-3.5-flash-lite`.
+
+**Which model.** On our free-tier project, the larger Gemini Flash models allow 20 requests per day, and the Pro models are not available. One run of both systems needs 2,520 requests, so we cannot use them. We plan to use a Gemma 4 model, an open model family that the same API serves with a limit of 14,400 requests per day. For the same reason, we cannot test a larger Judge with a Gemini Flash model (420 requests at 20 per day).
+
+**Design.** We run the ORIGINAL baseline and treatment (no retrieval) with the second model, with the same prompts, settings, seeds, 140 golden-set tweets, retry and repair rules, validator and scoring. Only the model name changes (`evaluate_model.py`). `tests/test_evaluate_model.py` checks that every call uses the given model with the same settings and prompts.
+
+**Compatibility check first.** Before the full run, both systems classify 5 development tweets twice with seed 42 (60 calls). We run the full comparison only if every output is a valid pair and the two runs give the same answers. If the check fails, we will report why and not run this model.
