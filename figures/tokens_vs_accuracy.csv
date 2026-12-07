@@ -1,0 +1,7 @@
+system,seed,joint_exact_match,total_tokens_per_case
+Single agent,42,54.29,1142.6
+Single agent,123,57.86,1143.4
+Single agent,2026,57.14,1143.0
+Multi-agent,42,54.29,846.6
+Multi-agent,123,54.29,846.7
+Multi-agent,2026,53.57,846.6

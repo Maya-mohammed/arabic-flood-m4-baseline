@@ -12,6 +12,8 @@ This repository contains our **single-agent baseline** for classifying Arabic fl
 
 **After the instructor's feedback:** further analyses of the saved runs (trajectory measures for both systems, a stage ablation, pass@k, error categories and latency without retry waits), the retrieval experiment with its results and the second-model attempt are described in [`m7/README.md`](m7/README.md).
 
+**Rebuild every result:** `bash reproduce.sh` runs the tests and regenerates every result table and the report's figures from the saved run files, with no API key.
+
 **Final presentation (M8) demo:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M8_demo_colab.ipynb) runs one golden-set tweet (random, or a number from 1 to 140) through the single agent and then the multi-agent system, prints what each stage returned, and scores both with the same harness as the experiments. If the API fails, the same notebook shows that tweet from the saved run logs. From a terminal: `python demo.py --number 17` (live) or `python demo.py --number 17 --saved` (saved logs, no key needed).
 
 ## What the system does
@@ -62,6 +64,8 @@ Every prompt includes the closed label sets and a one-line definition of each la
 | `evaluate_retrieval.py`, `M7_retrieval_colab.ipynb` | After feedback: runner and Colab notebook for the retrieval experiment |
 | `evaluate_model.py`, `M7_second_model_colab.ipynb` | After feedback: the original systems with a second model, and its Colab notebook |
 | `retrieval_analysis.py` | After feedback: Holm-adjusted tests and further analyses of the retrieval runs (no API calls) |
+| `reproduce.sh` | Rebuilds every result table and the report's figures from the saved run files (no API key) |
+| `make_figures.py`, `figures/` | Figures 2-4 of the final report and their data, computed from the saved run files |
 | `demo.py`, `M8_demo_colab.ipynb` | Final presentation: live demo of one golden-set tweet through both systems, with a saved-log fallback |
 | `tests/` | Offline unit tests (no API calls) |
 | `requirements.txt` | Python packages |

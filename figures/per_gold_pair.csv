@@ -1,0 +1,19 @@
+system,group,n,mean,sd
+Single agent,NR,16,52.08,7.22
+Single agent,AI,20,85.0,0.0
+Single agent,INF,20,33.33,7.64
+Single agent,DON,20,18.33,2.89
+Single agent,CAU,20,56.67,5.77
+Single agent,SYM,20,80.0,0.0
+Single agent,OUI,20,70.0,5.0
+Single agent,R/NA,4,50.0,0.0
+Single agent,All,140,56.43,1.89
+Multi-agent,NR,16,68.75,0.0
+Multi-agent,AI,20,85.0,0.0
+Multi-agent,INF,20,41.67,2.89
+Multi-agent,DON,20,16.67,2.89
+Multi-agent,CAU,20,65.0,0.0
+Multi-agent,SYM,20,75.0,0.0
+Multi-agent,OUI,20,28.33,2.89
+Multi-agent,R/NA,4,58.33,14.43
+Multi-agent,All,140,54.05,0.41
