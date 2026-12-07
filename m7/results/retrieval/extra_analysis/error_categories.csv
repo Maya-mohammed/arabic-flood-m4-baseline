@@ -1,0 +1,15 @@
+system,category,definition,seed_42,seed_123,seed_2026,total,share_of_wrong
+baseline,E1_invalid_output,"No valid final pair (failed request, label outside the closed sets, or rule violation).",0,0,0,0,0.000000
+baseline,E2_false_flood_alarm,"Gold Not related, predicted Related.",11,11,12,34,0.201183
+baseline,E3_missed_flood_tweet,"Gold Related, predicted Not related.",1,2,1,4,0.023669
+baseline,E4_other_useful_overuse,Relevance correct; gold is one of the five specific types; predicted Other useful information.,9,8,8,25,0.147929
+baseline,E5_type_to_not_applicable,Relevance correct; gold is a specific type or Other useful information; predicted Not applicable.,12,12,12,36,0.213018
+baseline,E6_not_applicable_to_type,Gold Related with Not applicable; predicted Related with an information type.,1,1,1,3,0.017751
+baseline,E7_wrong_specific_type,"Relevance correct; gold and prediction are two different types, prediction not Other useful information or Not applicable.",21,23,23,67,0.396450
+treatment,E1_invalid_output,"No valid final pair (failed request, label outside the closed sets, or rule violation).",0,0,0,0,0.000000
+treatment,E2_false_flood_alarm,"Gold Not related, predicted Related.",9,9,9,27,0.161677
+treatment,E3_missed_flood_tweet,"Gold Related, predicted Not related.",4,5,4,13,0.077844
+treatment,E4_other_useful_overuse,Relevance correct; gold is one of the five specific types; predicted Other useful information.,4,7,6,17,0.101796
+treatment,E5_type_to_not_applicable,Relevance correct; gold is a specific type or Other useful information; predicted Not applicable.,11,10,11,32,0.191617
+treatment,E6_not_applicable_to_type,Gold Related with Not applicable; predicted Related with an information type.,2,1,2,5,0.029940
+treatment,E7_wrong_specific_type,"Relevance correct; gold and prediction are two different types, prediction not Other useful information or Not applicable.",26,23,24,73,0.437126

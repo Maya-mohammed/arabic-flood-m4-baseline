@@ -1,0 +1,10 @@
+task,label,baseline_mean,baseline_sd,treatment_mean,treatment_sd,difference
+Relevance,Related,0.9632,0.0025,0.9509,0.0022,-0.0123
+Relevance,Not related,0.6394,0.0291,0.4234,0.0381,-0.2160
+Information Type,Affected individuals,0.7134,0.0087,0.7134,0.0087,0.0000
+Information Type,Infrastructure and utilities damage,0.4788,0.0856,0.5043,0.0074,0.0255
+Information Type,Donations and volunteering,0.2967,0.0404,0.6875,0.0000,0.3908
+Information Type,Caution and advice,0.6999,0.0474,0.6861,0.0196,-0.0138
+Information Type,Sympathy and emotional support,0.8137,0.0118,0.8293,0.0000,0.0156
+Information Type,Other useful information,0.4158,0.0222,0.4687,0.0341,0.0529
+Information Type,Not applicable,0.6340,0.0434,0.5612,0.0069,-0.0728

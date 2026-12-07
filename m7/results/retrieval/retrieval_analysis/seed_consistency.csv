@@ -1,0 +1,5 @@
+system,condition,tweets_changing_across_seeds
+baseline,without retrieval,23
+treatment,without retrieval,13
+baseline,with retrieval,6
+treatment,with retrieval,10

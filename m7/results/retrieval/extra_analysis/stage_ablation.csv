@@ -1,0 +1,8 @@
+system,variant,seed_42,seed_123,seed_2026,mean,sd,difference_from_full
+baseline,Initial call only (first of three calls),0.571429,0.550000,0.557143,0.559524,0.010911,-0.038095
+baseline,After self-review (second of three calls),0.607143,0.592857,0.592857,0.597619,0.008248,0.000000
+baseline,Full baseline (final call),0.607143,0.592857,0.592857,0.597619,0.008248,0.000000
+treatment,"Specialist pair, no Judge (rule violations count as wrong)",0.585714,0.592857,0.585714,0.588095,0.004124,-0.014286
+treatment,Specialists + relevance-first rule instead of Judge,0.600000,0.607143,0.600000,0.602381,0.004124,0.000000
+treatment,Specialists + type-first rule instead of Judge,0.592857,0.600000,0.592857,0.595238,0.004124,-0.007143
+treatment,Full treatment (Judge),0.600000,0.607143,0.600000,0.602381,0.004124,0.000000

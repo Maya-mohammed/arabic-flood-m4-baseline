@@ -10,7 +10,7 @@ This repository contains our **single-agent baseline** for classifying Arabic fl
 
 **Milestone 6 (experimental condition and results):** the three-agent treatment, its runs on the golden set and on the team-written edge cases, and the comparison with the baseline are described in [`m6/README.md`](m6/README.md).
 
-**After the instructor's feedback:** further analyses of the saved runs (trajectory measures for both systems, a stage ablation, pass@k, error categories and latency without retry waits) the retrieval experiment and the second-model experiment are described in [`m7/README.md`](m7/README.md).
+**After the instructor's feedback:** further analyses of the saved runs (trajectory measures for both systems, a stage ablation, pass@k, error categories and latency without retry waits), the retrieval experiment with its results and the second-model attempt are described in [`m7/README.md`](m7/README.md).
 
 ## What the system does
 
@@ -59,6 +59,7 @@ Every prompt includes the closed label sets and a one-line definition of each la
 | `baseline_retrieval.py`, `treatment_retrieval.py` | After feedback: the two systems with retrieved examples in their prompts |
 | `evaluate_retrieval.py`, `M7_retrieval_colab.ipynb` | After feedback: runner and Colab notebook for the retrieval experiment |
 | `evaluate_model.py`, `M7_second_model_colab.ipynb` | After feedback: the original systems with a second model, and its Colab notebook |
+| `retrieval_analysis.py` | After feedback: Holm-adjusted tests and further analyses of the retrieval runs (no API calls) |
 | `tests/` | Offline unit tests (no API calls) |
 | `requirements.txt` | Python packages |
 | `.env.example`, `.gitignore` | Key template and files kept out of Git |

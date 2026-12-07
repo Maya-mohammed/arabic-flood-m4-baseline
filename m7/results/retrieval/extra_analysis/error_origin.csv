@@ -1,0 +1,7 @@
+system,seed,wrong_final,already_wrong_in_first_output,introduced_by_last_stage,missed_flood_relevance_agent_said_not_related,false_alarm_relevance_agent_said_related
+baseline,42,55,53,2,,
+baseline,123,57,56,1,,
+baseline,2026,57,55,2,,
+treatment,42,56,56,0,4.0,8.0
+treatment,123,55,55,0,5.0,8.0
+treatment,2026,56,56,0,4.0,8.0

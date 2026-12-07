@@ -1,0 +1,4 @@
+seed,both_correct,baseline_only_correct,treatment_only_correct,both_wrong
+42,63,13,22,42
+123,65,16,18,41
+2026,62,18,21,39

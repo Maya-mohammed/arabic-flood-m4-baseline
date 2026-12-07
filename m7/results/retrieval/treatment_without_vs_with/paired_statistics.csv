@@ -1,0 +1,2 @@
+cases,seeds,difference_pp,ci95_low_pp,ci95_high_pp,majority_baseline_only,majority_treatment_only,mcnemar_exact_two_sided_p,matched_odds_ratio_treatment_vs_baseline
+140,3,6.19047619,-1.19047619,13.57142857,11,20,0.14961278,1.81818182

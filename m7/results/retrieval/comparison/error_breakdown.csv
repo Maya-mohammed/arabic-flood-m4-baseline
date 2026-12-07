@@ -1,0 +1,12 @@
+count,baseline,treatment
+cases,420,420
+wrong,169,167
+invalid_or_failed,0,0
+not_related_labelled_related,34,27
+related_labelled_not_related,4,13
+relevance_right_info_type_wrong,131,127
+top_confusion_1,Donations and volunteering -> Affected individuals (15),Donations and volunteering -> Affected individuals (20)
+top_confusion_2,Other useful information -> Not applicable (13),Infrastructure and utilities damage -> Not applicable (12)
+top_confusion_3,Infrastructure and utilities damage -> Other useful information (12),Other useful information -> Not applicable (12)
+top_confusion_4,Infrastructure and utilities damage -> Not applicable (9),Infrastructure and utilities damage -> Other useful information (12)
+top_confusion_5,Other useful information -> Infrastructure and utilities damage (8),Caution and advice -> Not applicable (11)

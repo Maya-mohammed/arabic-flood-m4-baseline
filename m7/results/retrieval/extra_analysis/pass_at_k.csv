@@ -1,0 +1,7 @@
+system,k,pass_at_k,pass_hat_k
+baseline,1,0.597619,0.597619
+baseline,2,0.604762,0.590476
+baseline,3,0.607143,0.585714
+treatment,1,0.602381,0.602381
+treatment,2,0.619048,0.585714
+treatment,3,0.628571,0.578571

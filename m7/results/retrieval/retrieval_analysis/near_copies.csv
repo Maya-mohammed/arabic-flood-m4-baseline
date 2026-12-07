@@ -1,0 +1,5 @@
+system,condition,near_copy_tweets,joint_exact_match_near_copies,joint_exact_match_other_tweets
+baseline,without retrieval,9,0.814815,0.547074
+treatment,without retrieval,9,0.814815,0.521628
+baseline,with retrieval,9,0.888889,0.577608
+treatment,with retrieval,9,0.888889,0.582697

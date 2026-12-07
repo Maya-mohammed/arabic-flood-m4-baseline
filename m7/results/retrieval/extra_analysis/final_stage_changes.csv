@@ -1,0 +1,9 @@
+system,metric,seed_42,seed_123,seed_2026,mean,sd
+baseline,change_rate,0.128571,0.135714,0.135714,0.133333,0.004124
+baseline,helpful_change_rate,0.050000,0.050000,0.050000,0.050000,0.000000
+baseline,harmful_change_rate,0.014286,0.007143,0.014286,0.011905,0.004124
+baseline,wrong_to_wrong_rate,0.064286,0.078571,0.071429,0.071429,0.007143
+treatment,change_rate,0.035714,0.028571,0.028571,0.030952,0.004124
+treatment,helpful_change_rate,0.014286,0.014286,0.014286,0.014286,0.000000
+treatment,harmful_change_rate,0.000000,0.000000,0.000000,0.000000,0.000000
+treatment,wrong_to_wrong_rate,0.021429,0.014286,0.014286,0.016667,0.004124

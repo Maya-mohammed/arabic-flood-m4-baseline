@@ -1,0 +1,5 @@
+comparison,difference_pp,ci95_low_pp,ci95_high_pp,first_only,second_only,mcnemar_p,holm_adjusted_p
+Original: treatment vs baseline,-2.380952,-7.857143,3.095238,14,6,0.115318,0.461273
+With retrieval: treatment vs baseline,0.476190,-3.809524,4.523810,5,5,1.000000,1.000000
+Baseline: with vs without retrieval,3.333333,-4.523810,11.190476,17,18,1.000000,1.000000
+Treatment: with vs without retrieval,6.190476,-1.190476,13.571429,11,20,0.149613,0.461273

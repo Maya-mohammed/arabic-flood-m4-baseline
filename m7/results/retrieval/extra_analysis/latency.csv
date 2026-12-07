@@ -1,0 +1,7 @@
+system,seed,cases,cases_with_retries,mean_all,median_all,mean_without_retry_cases,median_without_retry_cases
+baseline,42,140,11,2.5153,1.5143,1.5291,1.4959
+baseline,123,140,9,4.5743,2.0712,2.5546,2.0256
+baseline,2026,140,16,9.7485,7.3560,8.2639,6.9346
+treatment,42,140,7,3.3602,1.9285,1.9480,1.9041
+treatment,123,140,3,6.5123,6.0034,6.3574,5.2358
+treatment,2026,140,25,10.6794,9.1304,9.0887,4.9295
