@@ -1,9 +1,22 @@
 # Arabic Flood-Crisis Tweet Classification: Single-Agent vs Multi-Agent (CPCS683, Group 6)
+
 **Team:** Maya Kroma - Ghaida Fakery - Rasha Ghilan
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M4_baseline_colab.ipynb)
 
-This repository contains our **single-agent baseline** for classifying Arabic flood-crisis tweets (CPCS683, Milestone 4). A user can type any tweet in a simple interface and get two labels back. The three-agent treatment was added in Milestone 6.
+We compare a **single self-reviewing agent** (baseline, Milestone 4) with a **three-agent star system** (a Relevance Agent and an Information-Type Agent, then a Judge; Milestone 6) for classifying Arabic flood-crisis tweets. Both use the same model, label definitions and three planned calls per tweet.
+
+**Final report:** [`report/CPCS683_Group6_Final_Report.pdf`](report/CPCS683_Group6_Final_Report.pdf) · **Graded code commit:** `965c8b4`
+
+**Main result (140 golden-set tweets, 3 seeds):**
+
+| | Single agent | Multi-agent |
+|---|---|---|
+| Joint exact match | 56.43% ± 1.89 | 54.05% ± 0.41 |
+| Tokens per tweet | 1,143.0 | 846.6 (26% fewer) |
+| With 5 retrieved examples | 59.76% | 60.24% |
+
+The difference (−2.38 points, 95% CI [−7.86, +3.10], McNemar p = 0.115) is not statistically significant: we found no evidence that the role split improves accuracy, while it used 26% fewer tokens.
 
 **Milestone 5 (evaluation harness):** golden set, scoring code and the baseline scored across three seeds are described in [`m5/README.md`](m5/README.md).
 
@@ -32,7 +45,7 @@ Every prompt includes the closed label sets and a one-line definition of each la
 
 **Consistency rule (one way only):** if Relevance is `Not related`, Information Type must be `Not applicable`. The reverse is not required: `Related / Not applicable` is valid (452 tweets in the corpus have this pair).
 
-**Model and settings:** `gemini-3.5-flash-lite` with its default settings and JSON output. We do not send `temperature`, because Gemini 3.5 models ignore it. No training, extra agents, or outside data retrieval are used.
+**Model and settings:** `gemini-3.5-flash-lite` with its default settings and JSON output. We do not send `temperature`, because Gemini 3.5 models ignore it. The baseline uses no training, extra agents or retrieval (retrieval is a separate condition, described in [`m7/README.md`](m7/README.md)).
 
 **Repairs and retries:** if a stage returns malformed JSON or a label outside the closed sets, or if the final pair breaks the consistency rule, the agent gets **one** repair request for that stage. Rate-limit errors (429) are retried after waiting 15, 30, 45 and 60 seconds; temporary server errors (5xx) are retried after a short wait. Each request is tried at most 5 times. All calls, repairs and attempts are counted and reported.
 
@@ -155,7 +168,9 @@ Both runs were on 13 October 2026 with `gemini-3.5-flash-lite`, on the same 8 no
 
 These are small selected tests. A difference of one tweet between the runs is not evidence that one version is better. Time per tweet dropped from minutes to about 2 seconds between the runs; we do not know how much of this came from Gemini service conditions and how much from the code changes. Run 2 used `--pause 15` between tweets, which is not counted in the time per tweet. Details are in [`M4_TEST_EVIDENCE.md`](M4_TEST_EVIDENCE.md).
 
-## Scope and limitations
+## Scope and limitations (written for M4)
+
+This section describes the M4 baseline at that milestone. The final limitations of the study are in the final report.
 
 - M4 covers the single-agent baseline only. The multi-agent treatment and the comparison come in M6.
 - The plan is three model calls per tweet. Repairs and retries can add requests, and we count and report them.
