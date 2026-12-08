@@ -1,5 +1,4 @@
-# Arabic Flood-Crisis Tweet Classification: M4 Baseline
-
+# Arabic Flood-Crisis Tweet Classification: Single-Agent vs Multi-Agent (CPCS683, Group 6)
 **Team:** Maya Kroma - Ghaida Fakery - Rasha Ghilan
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maya-mohammed/arabic-flood-m4-baseline/blob/main/M4_baseline_colab.ipynb)
